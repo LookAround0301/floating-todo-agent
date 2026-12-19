@@ -1,0 +1,32 @@
+# Node
+node_modules/
+
+# Rust / Tauri 构建产物
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# macOS
+.DS_Store
+
+# 工具临时目录
+.superpowers/
+# Browser verification artifacts
+test-results/
+playwright-report/
+# Native LAN transport standalone tests
+crates/lan-sync/target/
+
+# Local desktop data, agent queues, packaging and user configuration
+*.sqlite3*
+*.db
+*.db-*
+*.exe
+*.dll
+*.log
+*.bak
+*.zip
+.env
+.env.*
+/agent/
+/backups/
+/buildtool/

@@ -1,0 +1,4 @@
+interface:
+  display_name: "悬浮待办"
+  short_description: "用中文向本机悬浮待办添加或查询任务，支持指定日期、分钟、循环与提前提醒"
+  default_prompt: "用 $floating-todo 添加下周一下午三点二十七分的方案评审，提前十分钟提醒我。"

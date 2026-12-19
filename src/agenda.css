@@ -1,0 +1,97 @@
+.day-picker .day-seg { min-width:0; padding:0; }
+.day-picker .more-day { border:0; font-family:inherit; }
+.day-picker .more-day:not(.sel) { background:transparent; }
+.day-picker .more-day:not(.sel) .t { color:var(--accent); }
+.day-picker .more-day:hover:not(.sel) { background:rgba(var(--accent-rgb),.08); }
+.plan-button, .agenda-hint button {
+  display:inline-flex; justify-content:center; align-items:center; flex-shrink:0;
+  border:none; color:var(--text-secondary); background:transparent;
+  font:inherit; padding:0; cursor:pointer; border-radius:7px;
+}
+.plan-button { width:26px; height:26px; }
+.plan-button svg, .menu button[data-m=schedule] svg, .row [data-act=schedule-item].icon-btn svg {
+  width:15px; height:15px; margin-right:0!important;
+}
+.plan-button:hover, .plan-button.chosen, .agenda-hint button:hover {
+  color:var(--accent); background:rgba(var(--accent-rgb),.09);
+}
+.quick-footer .quick-time { padding:0 5px; width:auto; gap:3px; font-size:11.5px; }
+.quick-footer .quick-time svg { width:14px; height:14px; }
+.quick-footer select { min-width:0; max-width:85px; }
+.quick-footer { gap:4px; }
+.quick-footer > span { white-space:nowrap; font-size:10px; }
+.quick-footer .send { flex-shrink:0; margin-left:auto; }
+.agenda-hint { display:flex; align-items:center; justify-content:space-between; margin-bottom:-4px; }
+.agenda-hint button { color:var(--accent); font-size:11px; line-height:19px; padding:0 3px; }
+.time-chip { border:0; cursor:pointer; max-width:100%; white-space:normal; text-align:left; }
+.time-chip svg { flex-shrink:0; }
+.row .title button.time-chip { line-height:1.45; vertical-align:middle; }
+.row .title button.time-chip:hover { background:rgba(var(--accent-rgb),.20); }
+.menu { max-height:calc(100vh - 16px); overflow-y:auto; }
+.menu button { min-height:26px; }
+.row .actions:not(:focus-within) { display:none; }
+.row:hover .actions,.row:focus-within .actions { display:flex; opacity:1; }
+@media(max-width:320px) { .quick-footer > span { display:none; } }
+
+/* Keep each section reachable when a short window also holds the memo or category preview. */
+html[data-window-mode="panel"] #app {
+  overflow: hidden auto;
+  scroll-padding-block: 18px;
+  scrollbar-width: thin;
+}
+#app > .list { min-height: 42px; }
+#app > .recurring { min-height: 76px; }
+.compact #app > .recurring { min-height: 60px; }
+.compact #app .time-chip {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 2px 0 0;
+}
+.compact #app .time-chip svg { display: none; }
+.agenda-hint button:first-child { min-width: 0; flex-shrink: 1; text-align: left; }
+.agenda-hint button svg { flex-shrink: 0; }
+
+@media (max-height: 420px) {
+  html[data-window-mode="panel"] #app { padding: 8px; gap: 6px; }
+  #app > .empty .ic, #app > .empty .b { display: none; }
+  #app > .recurring ~ .empty { display: none; }
+  #app > .composer { height: 34px; gap: 5px; padding: 0 8px; }
+  #app > .classification-preview { margin-top: -3px; }
+  #app > .recurring { padding: 5px; gap: 3px; }
+  .recurring .head .icon-btn { height: 20px; width: 20px; }
+  #app .row { padding: 5px 6px; gap: 5px; }
+  #app .row .title { font-size: 12.5px; }
+  #app .drag-handle { min-height: 20px; }
+  #app .row .time-chip { margin-left: 3px; padding-inline: 3px; }
+  #app .row .actions .icon-btn { width: 21px; height: 21px; }
+}
+@media (max-height: 350px) {
+  .header .titles p { display: none; }
+  .header .titles h1 { font-size: 14px; }
+  .header .icon-btn, .header .count-pill { height: 24px; }
+  .day-picker { padding: 2px; }
+  .day-picker .day-seg { height: 34px; gap: 0; }
+  .day-picker .day-seg .t { font-size: 12px; }
+  .filter-chip { height: 22px; }
+  #app > .recurring .row, .compact #app .row { padding-block: 3px; }
+  #app > .recurring .head .icon-btn { height: 18px; width: 18px; }
+  .compact .recurring .head { display: none; }
+  .compact #app > .recurring { min-height: 56px; }
+}
+/* Share the title row with filters at the smallest non-compact height. */
+@media (max-height: 325px) {
+  html[data-window-mode="panel"]:not(.compact) #app { position: relative; gap: 5px; }
+  #app > .filter-bar { position: absolute; top: 10px; left: 71px; right: 77px; gap: 3px; }
+  #app > .filter-bar .filter-chip {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 3px;
+    font-size: 11px;
+    gap: 2px;
+  }
+  #app > .filter-bar .filter-caret,
+  #app > .filter-bar .filter-chip:not(.selected) > span:first-child { display: none; }
+  .header .count-pill { font-size: 11px; padding-inline: 4px; }
+}
